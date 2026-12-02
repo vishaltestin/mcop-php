@@ -1,0 +1,71 @@
+/* Sidebar Styles */
+#wrapper {
+    overflow-x: hidden;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    margin-left: 0;
+    width: 250px;
+    transition: margin 0.25s ease-out;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    z-index: 1000;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+}
+
+#sidebar-wrapper .list-group {
+    width: 250px;
+}
+
+#page-content-wrapper {
+    min-width: 0;
+    width: 100%;
+}
+
+#menu-toggle {
+    cursor: pointer;
+}
+
+.list-group-item {
+    border: none;
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    transition: all 0.15s;
+}
+
+.list-group-item.active {
+    background-color: var(--color-primary-50);
+    color: var(--color-primary-700);
+    border-left: 3px solid var(--color-primary-600);
+}
+
+.list-group-item:hover:not(.active) {
+    background-color: var(--color-gray-50);
+    color: var(--color-text-primary);
+}
+
+.list-group-item i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Toggled State */
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: -250px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: -250px;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: 0;
+    }
+}
